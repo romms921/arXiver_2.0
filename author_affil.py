@@ -338,7 +338,47 @@ Rules:
   \\altaffiliation, \\institute, \\thanks, or footnote markers. They may be defined as
   macros, e.g. \\newcommand{\\JHU}{\\affiliation{Johns Hopkins...}} and then referenced
   as \\JHU right after an author; resolve those macros to the real institution text.
-  If several, give the primary (first) one. If truly unknown, use "".
+  If truly unknown, use "".
+- Some authors will have multiple affilaitions so please list both for example some may be listed as:
+  \author[0000-0002-4838-7676]{Quanzhi Ye (叶泉志)}
+  \affiliation{Department of Astronomy, University of Maryland, College Park, MD 20742, USA}
+  \affiliation{Center for Space Physics, Boston University, 725 Commonwealth Ave, Boston, MA 02215, USA}
+  in which case the author has two affiliations and bot must be listed as
+  2601.00060,Quanzhi Ye (叶泉志),"Department of Astronomy, University of Maryland, College Park, MD 20742, USA",male,name,high
+  2601.00060,Quanzhi Ye (叶泉志),"{Center for Space Physics, Boston University, 725 Commonwealth Ave, Boston, MA 02215, USA",male,name,high
+  OR ANOTHER EXMAPLE 
+  \author{
+    Subo~Dong$^{1,2,3\ast}$}
+  \\small$^{1}$Department of Astronomy, School of Physics, Peking University, Beijing, China.\and
+  \\small$^{2}$Kavli Institute of Astronomy and Astrophysics, Peking University,  Beijing, China.\and
+  \\small$^{3}$National Astronomical Observatories, Chinese Academy of Sciences, Beijing, China.\and
+  in which case the author would have three affiliations.
+  OR ANOTHER EXAMPLE
+  \newcommand{\\OSUCCAPP}{\affiliation{Center for Cosmology Astro-Particle Physics, The Ohio State University, Columbus, Ohio 43210, USA}}
+  \newcommand{\\OSUAstro}{\affiliation{Department of Astronomy, The Ohio State University, Columbus, Ohio 43210, USA}}
+  \author[0000-0002-2545-1700]{Adam K. Leroy}
+  \\OSUAstro
+  \\OSUCCAPP
+  in which case the author has two affiliations
+  And just a warning sometimes the author list can be very long.
+  OR ANOTHER EXAMPLE 
+  \and A. A. Haroon
+  \\inst{4,5}
+  \\institute{Physics Department, College of Science, Northern Border University, Arar, Saudi Arabia\\
+        \and
+          Istanbul University, Institute of Graduate Studies in Science, Programme of Astronomy and Space Sciences, Beyaz{\\i}t, Istanbul 34116, Turkey\\
+        \and
+          Istanbul University, Faculty of Science, Department of Astronomy and Space Sciences, Beyaz{\\i}t, Istanbul 34116, Turkey\\
+        \and
+         Astronomy and Space Science Department, Faculty of Science, King Abdulaziz University, Jeddah, Saudi Arabia\\
+        \and
+          Astronomy Department, National Research Institute of Astronomy and Geophysics (NRIAG), Helwan 11421, Cairo, Egypt\\
+        \and
+           Astronomy, Space Science and Meteorology Department, Faculty of Science, Cairo University, Giza 12613, Cairo, Egypt\\}
+  in which case you will need to count the number of affiliations and assign them automatically in which case this author A. A. Haroon has two affiliations the 4 and 5th one 
+  so that would be Astronomy and Space Science Department, Faculty of Science, King Abdulaziz University, Jeddah, Saudi Arabia and Astronomy Department, National Research Institute of Astronomy and Geophysics (NRIAG), Helwan 11421, Cairo, Egypt
+- please use these examples as a general guide for affilaitions keeping in mind some formats can be wildly different. try to decipher the logic and find as manu affilaitions as possible.
+  the multi affiliations can be confusing so please do not stick only to the examples above and be flexible.
 - gender: infer "male"/"female" from the given (first) name when reasonably sure and set
   gender_method="name". If the name is ambiguous/unfamiliar, set gender="unknown",
   gender_method="unknown" (a later step will search the web). gender_confidence is
